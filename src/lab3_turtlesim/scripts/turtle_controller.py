@@ -25,6 +25,9 @@ def on_release(key):
     except AttributeError:
         pass
 
+def get_key():
+    return sys.stdin.read(1)
+
 def compute_twist():
     twist = Twist()
 
@@ -83,9 +86,9 @@ if __name__ == '__main__':
 
     try:
         while not rospy.is_shutdown():
+            key = get_key()
             twist = compute_twist()
             pub.publish(twist)
-            rate.sleep()
 
     except rospy.ROSInterruptException:
         pass
